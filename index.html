@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samuel Panda – Portfólio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --blue-gradient: linear-gradient(135deg, #5f72ff, #4c5cff);
+    --dark-blue: #1f2fff;
+    --light-blue: #dfe6ff;
+}
+
+html, body{
+    height:100%;
+    overflow:hidden;
+    font-family: Arial, sans-serif;
+    background: var(--blue-gradient);
+    color: white;
+}
+
+/* NAVIGÁCIA */
+nav{
+    height:70px;
+    background:#1f2fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 40px;
+}
+
+.logo{
+    font-size:1.6rem;
+    font-weight:bold;
+    transition: all 0.3s ease;
+}
+
+.nav-links a{
+    margin-left:25px;
+    color:#cfd6ff;
+    text-decoration:none;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.nav-links a.active,
+.nav-links a:hover{
+    color:white;
+    border-bottom:2px solid white;
+}
+
+/* STRÁNKY */
+.page{
+    display:none;
+    height:calc(100vh - 70px);
+    padding:80px;
+}
+
+.page.active{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+/* DOMOV */
+.hero h1{
+    font-size:3.5rem;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.hero p{
+    font-size:1.4rem;
+    opacity:0.9;
+}
+
+/* O MNE */
+.about-box{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+    padding:40px;
+    border-radius:20px;
+    max-width:600px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.about-box h2{
+    margin-bottom:20px;
+    font-size:2.2rem;
+}
+
+.about-box p{
+    font-size:1.1rem;
+    line-height:1.7;
+    color:#eef1ff;
+}
+
+/* PROJEKTY */
+.projects{
+    width:100%;
+    max-width:800px;
+}
+
+.project{
+    background:rgba(255,255,255,0.12);
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.2);
+}
+
+.project h3{
+    margin-bottom:10px;
+}
+
+/* KONTAKT */
+.contact-box{
+    background:rgba(255,255,255,0.12);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.contact-box h2{
+    margin-bottom:20px;
+}
+
+.contact-box p{
+    margin-bottom:10px;
+    font-size:1.1rem;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo" id="logo">Samuel Panda</div>
+    <div class="nav-links">
+        <a class="active" onclick="showPage('home', this, 'Samuel Panda')">Domov</a>
+        <a onclick="showPage('about', this, 'O mne')">O mne</a>
+        <a onclick="showPage('projects', this, 'Projekty')">Projekty</a>
+        <a onclick="showPage('contact', this, 'Kontakt')">Kontakt</a>
+    </div>
+</nav>
+
+<section id="home" class="page hero active">
+    <h1>Ahoj, som Samuel Panda</h1>
+    <p>Študent Strednej odbornej školy technickej</p>
+</section>
+
+<section id="about" class="page">
+    <div class="about-box">
+        <h2>O mne</h2>
+        <p>
+            Študujem informačné a sieťové technológie.  
+            Ovládam HTML, CSS a C++.  
+            Medzi moje záľuby patrí hranie PC hier a fotografovanie áut.
+        </p>
+    </div>
+</section>
+
+<section id="projects" class="page">
+    <div class="projects">
+        <div class="project">
+            <h3>Kalkulačka</h3>
+            <p>Jednoduchá webová kalkulačka v HTML, CSS a JavaScripte.</p>
+        </div>
+
+        <div class="project">
+            <h3>SOKOBAN</h3>
+            <p>Logická hra vytvorená v jazyku C++.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="page">
+    <div class="contact-box">
+        <h2>Kontakt</h2>
+        <p>Email: samko.panda13@gmail.com</p>
+        <p>Telefón: 0908 xxx xxx</p>
+    </div>
+</section>
+
+<script>
+function showPage(id, el, title){
+    // prepni aktívnu sekciu
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    // zmenu aktívneho linku
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+
+    // zmeniť text loga
+    document.getElementById('logo').innerText = title;
+}
+</script>
+
+</body>
+</html>
